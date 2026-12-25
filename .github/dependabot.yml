@@ -1,0 +1,13 @@
+# Security updates only: a limit of 0 turns off routine version bumps, not security PRs.
+# Minor and patch fixes arrive as one PR per ecosystem; majors come alone and wait for a human.
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      bundler-security:
+        applies-to: security-updates
+        update-types: [minor, patch]
